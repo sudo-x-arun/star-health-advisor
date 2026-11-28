@@ -1,6 +1,6 @@
 // Firebase configuration for Star Health Insurance Advisor
 // Project: star-health-advisor (Firebase Console)
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+const FIREBASE_APP_CDN = "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 export const firebaseConfig = {
   apiKey: "AIzaSyD9LgVSi8fNj9fMvQ2DvgaqwR8VnI5p-sA",
@@ -12,4 +12,12 @@ export const firebaseConfig = {
   measurementId: "G-JW3QMNWZNZ"
 };
 
-export const app = initializeApp(firebaseConfig);
+let app = null;
+try {
+  const { initializeApp, getApps, getApp } = await import(FIREBASE_APP_CDN);
+  app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+} catch (error) {
+  console.warn("Firebase App initialization deferred:", error);
+}
+
+export { app };
