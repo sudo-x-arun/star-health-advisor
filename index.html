@@ -86,6 +86,24 @@
   <!-- Toast Notifications -->
   <div id="toast-root" aria-live="assertive" aria-atomic="true"></div>
 
+  <!-- Firebase SDK (v10.14.1 CDN ES Modules) -->
+  <script type="module">
+    import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { firebaseConfig, app as configuredApp } from './js/firebase-config.js';
+
+    const isConfigured = ['apiKey', 'authDomain', 'projectId', 'appId'].every((key) => {
+      const value = firebaseConfig?.[key];
+      return typeof value === 'string' && value.trim().length > 0 && !value.trim().startsWith('YOUR_');
+    });
+
+    if (isConfigured) {
+      const app = configuredApp || (getApps().length ? getApp() : initializeApp(firebaseConfig));
+      const auth = getAuth(app);
+      window.__starHealthFirebase = { app, auth };
+    }
+  </script>
+
   <!-- App Entry Point -->
   <script type="module" src="js/app.js?v=2.0"></script>
 </body>
