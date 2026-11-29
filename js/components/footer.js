@@ -7,8 +7,7 @@ export function renderFooter() {
         <div class="footer-top grid grid-4">
           <div class="footer-brand">
             <a href="#/" class="footer-logo">
-              ${icons.shield}
-              <span>Star Health Insurance Advisor</span>
+              <img src="assets/star-health-logo.png" alt="Star Health Insurance Advisor" class="footer-logo-img" />
             </a>
             <p class="footer-tagline">Find the right health insurance for you and your family.</p>
             <div class="footer-advisor-info">
