@@ -77,7 +77,7 @@ export function render(params) {
                 <label class="form-label">Phone</label>
                 <div style="padding: 0.75rem; background: var(--color-bg); border-radius: 6px; border: 1px solid var(--color-border);">${user.phone || 'Not provided'}</div>
               </div>
-              <button class="btn btn-outline mt-4">Edit Profile</button>
+              <button id="btnEditProfile" class="btn btn-outline mt-4">Edit Profile</button>
             </section>
 
             <!-- Family Section -->
@@ -152,6 +152,94 @@ export function mount(params) {
   const navItems = document.querySelectorAll('.nav-item');
   const sections = document.querySelectorAll('.content-section');
   const btnLogout = document.getElementById('btnLogout');
+
+  // Edit Profile Logic
+  function setupEditProfile() {
+    const btnEditProfile = document.getElementById('btnEditProfile');
+    if (!btnEditProfile) return;
+    btnEditProfile.addEventListener('click', () => {
+      const profileSection = document.getElementById('section-profile');
+      const currentUser = State.getUser() || {};
+      profileSection.innerHTML = `
+        <h2 style="font-size: 1.5rem; color: var(--color-navy); border-bottom: 1px solid var(--color-border); padding-bottom: 1rem; margin-bottom: 1.5rem;">Edit Profile</h2>
+        <div class="form-group mb-4">
+          <label class="form-label">Name</label>
+          <input id="editName" type="text" class="form-control" value="${currentUser.name || ''}" placeholder="Your name" style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: 6px; font-size: 1rem;" />
+        </div>
+        <div class="form-group mb-4">
+          <label class="form-label">Email</label>
+          <div style="padding: 0.75rem; background: var(--color-bg); border-radius: 6px; border: 1px solid var(--color-border); color: var(--color-text-secondary);">
+            ${currentUser.email || ''} <span style="font-size: 0.8rem; opacity: 0.7;">(cannot be changed)</span>
+          </div>
+        </div>
+        <div class="form-group mb-4">
+          <label class="form-label">Phone</label>
+          <input id="editPhone" type="tel" class="form-control" value="${currentUser.phone || ''}" placeholder="Your phone number" style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: 6px; font-size: 1rem;" />
+        </div>
+        <div id="profileSaveMsg" style="margin-bottom: 0.75rem;"></div>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+          <button id="btnSaveProfile" class="btn btn-primary">Save Changes</button>
+          <button id="btnCancelEdit" class="btn btn-outline">Cancel</button>
+        </div>
+      `;
+
+      document.getElementById('btnSaveProfile').addEventListener('click', () => {
+        const newName = document.getElementById('editName').value.trim();
+        const newPhone = document.getElementById('editPhone').value.trim();
+        const msgEl = document.getElementById('profileSaveMsg');
+        if (!newName) {
+          msgEl.innerHTML = '<span style="color: var(--color-error);">Name cannot be empty.</span>';
+          return;
+        }
+        const updatedUser = { ...currentUser, name: newName, phone: newPhone };
+        State.setUser(updatedUser);
+        profileSection.innerHTML = `
+          <h2 style="font-size: 1.5rem; color: var(--color-navy); border-bottom: 1px solid var(--color-border); padding-bottom: 1rem; margin-bottom: 1.5rem;">My Profile</h2>
+          <div class="form-group mb-4">
+            <label class="form-label">Name</label>
+            <div style="padding: 0.75rem; background: var(--color-bg); border-radius: 6px; border: 1px solid var(--color-border);">${newName}</div>
+          </div>
+          <div class="form-group mb-4">
+            <label class="form-label">Email</label>
+            <div style="padding: 0.75rem; background: var(--color-bg); border-radius: 6px; border: 1px solid var(--color-border);">${currentUser.email || ''}</div>
+          </div>
+          <div class="form-group mb-4">
+            <label class="form-label">Phone</label>
+            <div style="padding: 0.75rem; background: var(--color-bg); border-radius: 6px; border: 1px solid var(--color-border);">${newPhone || 'Not provided'}</div>
+          </div>
+          <div style="color: var(--color-primary); margin-bottom: 1rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem;">
+            ✓ Profile updated successfully!
+          </div>
+          <button id="btnEditProfile" class="btn btn-outline mt-4">Edit Profile</button>
+        `;
+        const headerEl = document.querySelector('.dashboard__header h1');
+        if (headerEl) headerEl.textContent = `Welcome back, ${newName}`;
+        setupEditProfile();
+      });
+
+      document.getElementById('btnCancelEdit').addEventListener('click', () => {
+        const currentUser2 = State.getUser() || {};
+        profileSection.innerHTML = `
+          <h2 style="font-size: 1.5rem; color: var(--color-navy); border-bottom: 1px solid var(--color-border); padding-bottom: 1rem; margin-bottom: 1.5rem;">My Profile</h2>
+          <div class="form-group mb-4">
+            <label class="form-label">Name</label>
+            <div style="padding: 0.75rem; background: var(--color-bg); border-radius: 6px; border: 1px solid var(--color-border);">${currentUser2.name}</div>
+          </div>
+          <div class="form-group mb-4">
+            <label class="form-label">Email</label>
+            <div style="padding: 0.75rem; background: var(--color-bg); border-radius: 6px; border: 1px solid var(--color-border);">${currentUser2.email}</div>
+          </div>
+          <div class="form-group mb-4">
+            <label class="form-label">Phone</label>
+            <div style="padding: 0.75rem; background: var(--color-bg); border-radius: 6px; border: 1px solid var(--color-border);">${currentUser2.phone || 'Not provided'}</div>
+          </div>
+          <button id="btnEditProfile" class="btn btn-outline mt-4">Edit Profile</button>
+        `;
+        setupEditProfile();
+      });
+    });
+  }
+  setupEditProfile();
 
   // Load Saved Plans
   const savedPlansIds = State.getSavedPlans ? State.getSavedPlans() : [];
