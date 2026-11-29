@@ -329,10 +329,15 @@
 }
 
 .navbar-logo-img {
-  height: 44px;
+  height: 62px;
   width: auto;
   display: block;
   object-fit: contain;
+  transition: height var(--duration-base) var(--ease-out);
+}
+
+.navbar--scrolled .navbar-logo-img {
+  height: 50px;
 }
 
 .navbar-links {
@@ -680,12 +685,12 @@
 }
 
 .footer-logo-img {
-  height: 44px;
+  height: 68px;
   width: auto;
   display: block;
   object-fit: contain;
   background: #ffffff;
-  padding: 6px 12px;
+  padding: 8px 14px;
   border-radius: 8px;
 }
 
