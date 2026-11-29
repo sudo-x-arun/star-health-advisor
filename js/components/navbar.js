@@ -8,8 +8,7 @@ export function renderNavbar() {
     <header class="navbar" id="main-navbar">
       <div class="container navbar-container">
         <a href="#/" class="navbar-logo">
-          ${icons.shield}
-          <span>Star Health Insurance Advisor</span>
+          <img src="assets/star-health-logo.png" alt="Star Health Insurance Advisor" class="navbar-logo-img" />
         </a>
         <nav class="navbar-links desktop-only">
           <a href="#/" class="nav-link">Home</a>
